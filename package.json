@@ -1,0 +1,34 @@
+{
+  "name": "atlassian-mcp-bridge",
+  "version": "1.0.0",
+  "description": "Lightweight local STDIO MCP server for Jira and Confluence — 13 read/write/attachment tools, ADF-to-Markdown conversion, truncation-safe epic sync, version-only staleness probes, read-back verification, and hard read-only mode.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "Umer Farooq Baig <umer.f@outlook.com> (https://small2cats.github.io)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/small2cats/atlassian-mcp-bridge.git"
+  },
+  "homepage": "https://github.com/small2cats/atlassian-mcp-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/small2cats/atlassian-mcp-bridge/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "atlassian-mcp-bridge": "server/index.js",
+    "atlassian-attach-cli": "bin/attach-cli.mjs"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:readonly": "node server/index.js --readonly",
+    "cli": "node bin/attach-cli.mjs",
+    "test": "node --test",
+    "selftest": "node bin/attach-cli.mjs selftest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  }
+}
